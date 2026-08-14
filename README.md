@@ -27,12 +27,12 @@ $$
 
 The comparison is for equal-threshold lower orthants; it does not assert an analogous inequality for arbitrary threshold vectors.
 
-The comparison is strict at every finite threshold when `R ≠ I`, and equality at any one finite threshold holds if and only if `R = I`. Consequently, every positive exponential moment of the Gaussian coordinate maximum is strictly smaller away from independence.
+The Lean development proves a pointwise rigidity statement stronger than equality in distribution: when `R ≠ I`, the lower-orthant inequality is strict at every finite threshold, and equality at any one finite threshold holds if and only if `R = I`. It also proves the corresponding strict upper-tail comparison for the coordinate maximum. Consequently, every positive exponential moment of that maximum is strictly smaller away from independence.
 
 | Result | Lean declaration | Source |
 |---|---|---|
 | Theorem 2.1, lower-orthant and stochastic-order forms | `lowerOrthant_ge_iid`, `coordinateMax_tail_le_iid` | [`Orthant/Singular.lean`](WeakSimplexConjectureLean/Orthant/Singular.lean), [`Maxima/StochasticOrder.lean`](WeakSimplexConjectureLean/Maxima/StochasticOrder.lean) |
-| Strict lower-orthant and equality characterization | `lowerOrthant_gt_iid_of_ne_one`, `lowerOrthant_eq_iid_iff` | [`Orthant/Strict.lean`](WeakSimplexConjectureLean/Orthant/Strict.lean) |
+| Strict lower-orthant, strict maximum-tail, and equality characterization | `lowerOrthant_gt_iid_of_ne_one`, `coordinateMax_tail_lt_iid_of_ne_one`, `lowerOrthant_eq_iid_iff` | [`Orthant/Strict.lean`](WeakSimplexConjectureLean/Orthant/Strict.lean), [`Maxima/StrictStochasticOrder.lean`](WeakSimplexConjectureLean/Maxima/StrictStochasticOrder.lean) |
 | Strict Gaussian-maximum MGF comparison and equality characterization for `mu > 0` | `gaussianMax_mgf_lt_regularSimplex`, `gaussianMax_mgf_eq_regularSimplex_iff` | [`Maxima/StrictExponentialMoments.lean`](WeakSimplexConjectureLean/Maxima/StrictExponentialMoments.lean) |
 | Corollary 2.3, Gaussian-maximum MGF comparison | `gramGaussianMax_mgf_le_regularSimplex` | [`Coding/RegularSimplex.lean`](WeakSimplexConjectureLean/Coding/RegularSimplex.lean) |
 | Strict Gram-level MGF comparison and equality characterization for `lam > 0` | `gramGaussianMax_mgf_lt_regularSimplex`, `gramGaussianMax_mgf_eq_regularSimplex_iff` | [`Coding/RegularSimplex.lean`](WeakSimplexConjectureLean/Coding/RegularSimplex.lean) |
@@ -43,11 +43,15 @@ The final coding theorems cover arbitrary measurable pointwise score-maximizing 
 
 A regular simplex is supplied to the final theorem through the exact Gram-matrix condition `codeGram simplex = regularSimplexGram (n + 1)`. At positive signal strength, equality in Bayes/ML success is equivalent to `codeGram code = regularSimplexGram (n + 1)`, both for the deterministic tie-safe ML decoder and for arbitrary measurable score-maximizing decoders. This is uniqueness at the Gram-matrix level. A separate theorem identifying equal-Gram realizations up to orthogonal congruence is optional and is not part of the certified core result; the repository also does not separately construct a coordinate realization of the regular-simplex Gram matrix.
 
+The operational declarations are phrased in terms of correct-decoding probability. Since block error rate is one minus correct-decoding probability, `weak_simplex_strict` and `weak_simplex_eq_iff_codeGram_eq` equivalently certify that, for `lam > 0`, the regular-simplex Gram matrix is the unique BLER minimizer among the equal-energy codes in scope. BLER complementation is not duplicated as a separate Lean declaration.
+
+For the Simplex Mean Width Conjecture, the strict stochastic-order theorem supplies the decisive rigidity input used by the current paper: a non-simplex normalized covariance has a strictly smaller expected maximum. The repository does not yet formalize that expectation corollary or the subsequent variance-completion, support-function, and Euclidean-congruence reductions. Thus the Lean proof supports the paper's mean-width uniqueness deduction, but the complete geometric corollary is not an end-to-end Lean theorem here.
+
 ## Scope
 
 The formalization includes the proof chain for the equal-threshold stochastic comparison, its strict and equality cases, its Gaussian-maximum MGF consequences, the Bayes/maximum-likelihood identity, and the Weak Simplex Conjecture with Gram-level uniqueness. It includes adaptive tilting, the centered log-concave product inequality needed by the proof, positive-definite and singular covariance arguments, and measurable treatment of decoder ties.
 
-The paper's general monotone-function corollary, Simplex Mean Width corollary, and unrestricted finite-energy AWGN formula are not formalized here as standalone Lean theorems. The general centered product inequality remains restricted to positive-definite covariance. The uniqueness branch makes exactly two narrow departures from handling singular covariance only at the outer lower-orthant theorem: `centered_product_of_continuous` supplies a non-strict singular limit for continuous factors after the strict sum-difference step, yielding a strict theorem only for the specialized adaptive centered half-lines; and `exists_adaptiveWitnesses_of_weakSimplexCov` constructs singular adaptive witnesses as compact limits of positive-definite witnesses. These results do not constitute a generic singular centered-product strictness or equality theory.
+The paper's general monotone-function corollary, variance-completion lemma, Simplex Mean Width corollary, and unrestricted finite-energy AWGN formula are not formalized here as standalone Lean theorems. The general centered product inequality remains restricted to positive-definite covariance. The uniqueness branch makes exactly two narrow departures from handling singular covariance only at the outer lower-orthant theorem: `centered_product_of_continuous` supplies a non-strict singular limit for continuous factors after the strict sum-difference step, yielding a strict theorem only for the specialized adaptive centered half-lines; and `exists_adaptiveWitnesses_of_weakSimplexCov` constructs singular adaptive witnesses as compact limits of positive-definite witnesses. These results do not constitute a generic singular centered-product strictness or equality theory.
 
 ## Building
 

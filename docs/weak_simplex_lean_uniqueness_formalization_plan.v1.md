@@ -9,7 +9,8 @@
 - **Lean baseline:** `leanprover/lean4:v4.31.0`
 - **Pinned mathlib commit:** `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`
 - **Existing architecture source:** `docs/weak_simplex_lean_formalization_report.v3-reassessment.md`
-- **Mathematical source for the extension:** the theorem derivations in this dossier. The uniqueness manuscript named by the original draft was not present in the baseline checkout, and the public arXiv record was still v1 when U00 was run; source-level comparison remains a review item.
+- **Mathematical source for the extension:** the theorem derivations in this dossier, reconciled after implementation with the current paper source described below. The dossier remains the governing Lean architecture because its compact singular-witness construction deliberately differs from the paper's direct singular variational proof.
+- **Post-implementation paper-source review:** complete on 2026-08-13 against the clean paper worktree at commit `09839a2fd2ad3f7bcc1f304585e211b1584b6b92`; `arxiv/main.tex` has SHA-256 `f18f4b0e7966714aa2cc921ebfc8c0fca052819ef418e2b8a2d5e3c88b7a2072`, and `arxiv/appendix_centered_product.tex` has SHA-256 `dae919cd539a1c95c0e20521d665e4831d40ae8aaa514fc9d481920189077ca3`.
 - **Primary certification target:** equality in decoding success at one signal strength `lam > 0` holds if and only if the code Gram matrix is the regular-simplex Gram matrix
 - **Implementation result:** work packages U00–U12 and U14 are complete; the optional U13 orthogonal-congruence layer is deferred
 - **Certification result:** the 3244-job warning-clean build passes, all 139 audited Lean declarations use exactly the accepted foundational axioms, all 50 repository Python tests pass, and all 18 retained numerical diagnostics pass outside the trusted proof boundary
@@ -69,6 +70,19 @@ The trusted extension should certify, in this order:
 7. strict and equality-characterization versions of `bayesValue_le_regularSimplex`, `weak_simplex`, and `weak_simplex_of_scoreMaximizingDecoders`.
 
 The canonical formal uniqueness conclusion should be **Gram-matrix equality**. Orthogonal congruence of two realizations with the same full-rank Gram matrix is mathematically standard but is a separate linear-algebra package and should not block the core result.
+
+### Post-implementation paper reconciliation
+
+The current paper source and the completed Lean extension agree on the final stochastic, MGF, and coding rigidity statements. The correspondence and remaining formalization boundary are:
+
+| Paper claim | Lean interface | Assessment |
+|---|---|---|
+| Equality in law of the normalized Gaussian maxima occurs exactly at `R = I_m`; away from identity every finite common-threshold inequality is strict | `lowerOrthant_gt_iid_of_ne_one`, `lowerOrthant_eq_iid_iff`, `coordinateMax_tail_lt_iid_of_ne_one` | Certified. The one-threshold iff theorem is stronger than the equality-in-law formulation needed by the applications. |
+| Equality of one positive Gaussian-maximum MGF, and equality of positive-signal ML success, characterize the regular-simplex Gram matrix | `gaussianMax_mgf_eq_regularSimplex_iff`, `gramGaussianMax_mgf_eq_regularSimplex_iff`, `weak_simplex_eq_iff_codeGram_eq`, `weak_simplex_eq_iff_codeGram_eq_of_scoreMaximizingDecoders` | Certified for `lam > 0`. Since BLER is one minus correct-decoding probability, this also gives BLER uniqueness, although no separate BLER-complement theorem is declared. |
+| The regular simplex uniquely maximizes Simplex Mean Width | Strict lower-orthant and maximum-tail interfaces above | The decisive stochastic rigidity input is certified. The strict identity-expectation corollary, variance completion, Gaussian support-function/mean-width identity, and geometric congruence reduction remain outside the Lean development. |
+| Singular centered-product and strict tilted-factor arguments | `centered_product_of_posDef`, `centered_product_of_continuous`, `centeredTiltedHalfLine_product_lt_of_ne_one`, `exists_adaptiveWitnesses_of_weakSimplexCov` | The final strict orthant theorem agrees with the paper, but Lean intentionally uses narrower singular product interfaces and compact limits of positive-definite adaptive witnesses rather than formalizing the paper's full singular product theorem and direct singular variational construction. |
+
+The paper's MGF and Weak Simplex corollaries explicitly assume a positive signal parameter, matching Lean. Uniqueness is false at zero signal, so any informal phrase such as “every signal-to-noise ratio” must be read as every positive signal-to-noise ratio.
 
 ---
 

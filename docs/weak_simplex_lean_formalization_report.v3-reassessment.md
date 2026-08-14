@@ -13,7 +13,7 @@
 
 ## Scoped extensions
 
-This report governs the completed non-strict formalization. [`weak_simplex_lean_uniqueness_formalization_plan.v1.md`](weak_simplex_lean_uniqueness_formalization_plan.v1.md) governs the additive strictness and uniqueness work. It supersedes the singular-covariance restrictions here only for the explicitly named rigidity modules and preserves every existing public theorem statement.
+This report governs the completed non-strict formalization. [`weak_simplex_lean_uniqueness_formalization_plan.v1.md`](weak_simplex_lean_uniqueness_formalization_plan.v1.md) governs the additive strictness and uniqueness work. It supersedes the singular-covariance restrictions here only for the explicitly named rigidity modules and preserves every existing public theorem statement. That plan's post-implementation paper reconciliation records the verified relationship between the certified equality interfaces and the current paper's BLER and Simplex Mean Width uniqueness consequences.
 
 ## 0. Purpose and bottom-line recommendation
 

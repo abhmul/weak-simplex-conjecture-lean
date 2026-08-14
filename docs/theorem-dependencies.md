@@ -100,6 +100,14 @@ bayesValue_eq_regularSimplex_iff
   → weak_simplex_eq_iff_codeGram_eq_of_scoreMaximizingDecoders
 ```
 
+## Paper application boundary
+
+The strict Lean chain is stronger than the paper's equality-in-distribution conclusion at the normalized Gaussian level: `lowerOrthant_eq_iid_iff` says that equality at any one finite common threshold already forces identity covariance, while `coordinateMax_tail_lt_iid_of_ne_one` gives strict upper-tail domination at every finite threshold away from identity.
+
+The positive-signal coding/BLER uniqueness consequence is formalized through the end of the probabilistic reduction. `weak_simplex_strict` and `weak_simplex_eq_iff_codeGram_eq`, together with their arbitrary measurable score-maximizing-decoder variants, characterize equality in correct-decoding probability. Since BLER is its complement, these same declarations give unique BLER minimization at the regular-simplex Gram matrix; the complement is not restated as a separate declaration.
+
+The Simplex Mean Width uniqueness deduction is only partially represented as named Lean theorems. The formalized strict tail comparison supplies its nontrivial rigidity input, but the paper then uses a strict expectation transfer for the identity function, common-Gaussian normalization, variance completion for covariance matrices with diagonal at most one, the Gaussian support-function identity, and equal-Gram Euclidean congruence. Those downstream steps are not formalized in this repository, so the geometric mean-width corollary is supported by the certified stochastic theorem rather than certified end to end.
+
 Every strict or equality-characterization theorem in the coding layer assumes `lam > 0`; the existing non-strict theorems retain their `0 ≤ lam` range. The certified uniqueness invariant is `codeGram code = regularSimplexGram`; orthogonal congruence of realizations is an optional downstream theorem.
 
 The general theorem `centered_product_of_posDef` remains positive-definite. The rigidity branch has two isolated singular-covariance exceptions: a non-strict continuous-factor limit, used to derive the specialized strict adaptive-half-line product theorem, and a compact-limit constructor for adaptive witnesses. No generic singular centered-product strictness or equality characterization is asserted.
